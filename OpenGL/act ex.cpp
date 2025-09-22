@@ -8,6 +8,7 @@
 GLvoid drawScene(GLvoid);
 GLvoid Reshape(int w, int h);
 
+
 void main(int argc, char** argv) {
 	// -- 윈도우 생성하기
 	glutInit(&argc, argv);
@@ -41,3 +42,4 @@ GLvoid drawScene() {
 GLvoid Reshape(int w, int h) {
 	glViewport(0, 0, w, h);
 }
+

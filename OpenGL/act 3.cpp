@@ -7,6 +7,38 @@
 
 GLvoid drawScene(GLvoid);
 GLvoid Reshape(int w, int h);
+GLvoid Keyboard(unsigned char key, int x, int y);
+GLvoid glColor3f(GLfloat red, GLfloat green, GLfloat blue);
+GLvoid glRectf(GLfloat x1, GLfloat y1, GLfloat x2, GLfloat y2);
+GLvoid Mouseclick(int button, int state, int x, int y);
+GLfloat tranformx(int x);
+GLfloat tranformy(int y);
+
+struct rect {
+	GLfloat x1, x2, y1, y2;
+	GLfloat R, G, B;
+	bool isClicked = false;
+
+}Rect;
+
+rect ractangle[10];
+int rectCount = 0;
+
+rect creatrect(){
+	rect r;
+	std::random_device rd;
+	std::mt19937 gen(rd());
+	std::uniform_real_distribution<GLfloat> dis(-0.9f, 0.9f);
+	r.x1 = dis(gen);
+	r.y1 = dis(gen);
+	r.x2 = r.x1 + 0.1f;
+	r.y2 = r.y1 - 0.1f;
+	r.R = (GLclampf)(rand() % 256) / 255.0f;
+	r.G = (GLclampf)(rand() % 256) / 255.0f;
+	r.B = (GLclampf)(rand() % 256) / 255.0f;
+
+	return r;
+}
 
 void main(int argc, char** argv) {
 	// -- 윈도우 생성하기
@@ -27,6 +59,9 @@ void main(int argc, char** argv) {
 
 	glutDisplayFunc(drawScene);
 	glutReshapeFunc(Reshape);
+	glutKeyboardFunc(Keyboard);
+	glutMouseFunc(Mouseclick);
+	glutPassiveMotionFunc(Move);
 
 	glutMainLoop();
 }
@@ -36,8 +71,50 @@ GLvoid drawScene() {
 	glClear(GL_COLOR_BUFFER_BIT);
 	// -- 그리기 부분 구현
 	// -- 그리기 관련 부분이 여기에 포함
+	for (int i = 0; i < rectCount; i++) {
+		glColor3f(ractangle[i].R, ractangle[i].G, ractangle[i].B);
+		glRectf(ractangle[i].x1, ractangle[i].y1, ractangle[i].x2, ractangle[i].y2);
+	}
+	
 	glutSwapBuffers();
 }
 GLvoid Reshape(int w, int h) {
 	glViewport(0, 0, w, h);
+}
+
+GLvoid Keyboard(unsigned char key, int x, int y) {
+	switch (key) {
+	case 'a':
+		if (rectCount < 10) {
+			ractangle[rectCount++] = creatrect();
+		}
+		glutPostRedisplay();
+		break;
+	case'q':
+		exit(0);
+	}
+}
+
+GLvoid Mouseclick(int button, int state, int x, int y) {
+	if(button == GLUT_LEFT_BUTTON && state == GLUT_DOWN){
+		for (int i = 0; i < rectCount; i++) {
+			if (ractangle[i].x1 < tranformx(x) && tranformx(x) < ractangle[i].x2 && ractangle[i].y2 < tranformy(y) && tranformy(y) < ractangle[i].y1) {
+				ractangle[i].x1 = tranformx(x);
+				ractangle[i].y1 = tranformy(y);
+				ractangle[i].x2 = ractangle[i].x1 + 0.1f;
+				ractangle[i].y2 = ractangle[i].y1 - 0.1f;
+			}
+		}
+		glutPostRedisplay();
+	}
+}
+GLvoid Move(int x, int y) {
+	
+}
+
+GLfloat tranformx(int x) {
+	return ((float)x / (800 / 2)) - 1.0f;
+}
+GLfloat tranformy(int y) {
+	return ((600 - (float)y) / (600 / 2)) - 1.0f;
 }
