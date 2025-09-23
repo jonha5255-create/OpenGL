@@ -4,6 +4,8 @@
 #include <gl/freeglut_ext.h>
 #include <random>
 
+#define MAX_RECT 30
+
 
 GLvoid drawScene(GLvoid);
 GLvoid Reshape(int w, int h);
@@ -11,6 +13,7 @@ GLvoid Keyboard(unsigned char key, int x, int y);
 GLvoid glColor3f(GLfloat red, GLfloat green, GLfloat blue);
 GLvoid glRectf(GLfloat x1, GLfloat y1, GLfloat x2, GLfloat y2);
 GLvoid Mouseclick(int button, int state, int x, int y);
+GLvoid Move(int x, int y);
 GLfloat tranformx(int x);
 GLfloat tranformy(int y);
 
@@ -19,12 +22,15 @@ struct rect {
 	GLfloat R, G, B;
 	bool isClicked = false;
 
-}Rect;
+};
 
 rect ractangle[10];
 int rectCount = 0;
 
-rect creatrect(){
+bool rectin = false; //사각형 합치기
+
+
+rect creatrect() {
 	rect r;
 	std::random_device rd;
 	std::mt19937 gen(rd());
@@ -61,7 +67,7 @@ void main(int argc, char** argv) {
 	glutReshapeFunc(Reshape);
 	glutKeyboardFunc(Keyboard);
 	glutMouseFunc(Mouseclick);
-	glutPassiveMotionFunc(Move);
+	glutMotionFunc(Move);
 
 	glutMainLoop();
 }
@@ -76,6 +82,7 @@ GLvoid drawScene() {
 		glRectf(ractangle[i].x1, ractangle[i].y1, ractangle[i].x2, ractangle[i].y2);
 	}
 	
+
 	glutSwapBuffers();
 }
 GLvoid Reshape(int w, int h) {
@@ -88,6 +95,7 @@ GLvoid Keyboard(unsigned char key, int x, int y) {
 		if (rectCount < 10) {
 			ractangle[rectCount++] = creatrect();
 		}
+		std::cout << "rectCount: " << rectCount << std::endl;
 		glutPostRedisplay();
 		break;
 	case'q':
@@ -96,20 +104,38 @@ GLvoid Keyboard(unsigned char key, int x, int y) {
 }
 
 GLvoid Mouseclick(int button, int state, int x, int y) {
-	if(button == GLUT_LEFT_BUTTON && state == GLUT_DOWN){
+	if (button == GLUT_LEFT_BUTTON && state == GLUT_DOWN) {
 		for (int i = 0; i < rectCount; i++) {
-			if (ractangle[i].x1 < tranformx(x) && tranformx(x) < ractangle[i].x2 && ractangle[i].y2 < tranformy(y) && tranformy(y) < ractangle[i].y1) {
-				ractangle[i].x1 = tranformx(x);
-				ractangle[i].y1 = tranformy(y);
+			if (ractangle[i].x1 <= tranformx(x) && tranformx(x) <= ractangle[i].x2 && ractangle[i].y2 <= tranformy(y) && tranformy(y) <= ractangle[i].y1) {
+				ractangle[i].isClicked = true;
+				ractangle[i].x1 = tranformx(x) - 0.05f;
+				ractangle[i].y1 = tranformy(y) + 0.05f;
 				ractangle[i].x2 = ractangle[i].x1 + 0.1f;
 				ractangle[i].y2 = ractangle[i].y1 - 0.1f;
+				break;
 			}
 		}
-		glutPostRedisplay();
 	}
+	else if (button == GLUT_LEFT_BUTTON && state == GLUT_UP) {
+		for (int i = 0; i < rectCount; i++) {
+			if (ractangle[i].isClicked) {
+				ractangle[i].isClicked = false;
+				break;
+			}
+		}
+	}
+	glutPostRedisplay();
 }
 GLvoid Move(int x, int y) {
-	
+	for (auto& r : ractangle) {
+		if (r.isClicked) {
+			r.x1 = tranformx(x) - 0.05f;
+			r.y1 = tranformy(y) + 0.05f;
+			r.x2 = r.x1 + 0.1f;
+			r.y2 = r.y1 - 0.1f;
+		}
+	}
+	glutPostRedisplay();
 }
 
 GLfloat tranformx(int x) {
