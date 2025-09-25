@@ -21,6 +21,7 @@ struct rect {
 	GLfloat x1, x2, y1, y2;
 	GLfloat R, G, B;
 	bool isClicked = false;
+	GLfloat offsetX = 0.0f, offsetY = 0.0f;
 
 };
 
@@ -125,10 +126,8 @@ GLvoid Mouseclick(int button, int state, int x, int y) {
 		for (int i = 0; i < rectCount; i++) {
 			if (ractangle[i].x1 <= tranformx(x) && tranformx(x) <= ractangle[i].x2 && ractangle[i].y2 <= tranformy(y) && tranformy(y) <= ractangle[i].y1) {
 				ractangle[i].isClicked = true;
-				ractangle[i].x1 = tranformx(x) - 0.05f;
-				ractangle[i].y1 = tranformy(y) + 0.05f;
-				ractangle[i].x2 = ractangle[i].x1 + 0.1f;
-				ractangle[i].y2 = ractangle[i].y1 - 0.1f;
+				ractangle[i].offsetX = tranformx(x) - ractangle[i].x1;
+				ractangle[i].offsetY = tranformy(y) - ractangle[i].y1;
 				break;
 			}
 		}
@@ -147,10 +146,11 @@ GLvoid Mouseclick(int button, int state, int x, int y) {
 				if (j != clickedldx && isoverlap(ractangle[clickedldx], ractangle[j])) {
 					rectin = true;
 					ractangle[clickedldx] = mergeRect(ractangle[clickedldx], ractangle[j]);
-					for(int k = j; k < rectCount - 1; k++) {
+					for (int k = j; k < rectCount - 1; k++) {
 						ractangle[k] = ractangle[k + 1];
 					}
 					rectCount--;
+					std::cout << "rectCount: " << rectCount << std::endl;
 					rectin = false;
 					break;
 				}
@@ -162,10 +162,12 @@ GLvoid Mouseclick(int button, int state, int x, int y) {
 GLvoid Move(int x, int y) {
 	for (auto& r : ractangle) {
 		if (r.isClicked) {
-			r.x1 = tranformx(x) - 0.05f;
-			r.y1 = tranformy(y) + 0.05f;
-			r.x2 = r.x1 + 0.1f;
-			r.y2 = r.y1 - 0.1f;
+			GLfloat width = r.x2 - r.x1;
+			GLfloat height = r.y1 - r.y2;
+			r.x1 = tranformx(x) - r.offsetX;
+			r.y1 = tranformy(y) - r.offsetY;
+			r.x2 = r.x1 + width;
+			r.y2 = r.y1 - height;
 		}
 	}
 	glutPostRedisplay();
