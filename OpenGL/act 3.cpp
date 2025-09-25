@@ -25,8 +25,9 @@ struct rect {
 
 };
 
-rect ractangle[10];
+rect ractangle[MAX_RECT];
 int rectCount = 0;
+int creatrectCount = 0;
 
 bool rectin = false; //사각형 합치기
 bool isoverlap(const rect& a, const rect& b) {
@@ -45,6 +46,37 @@ rect mergeRect(const rect& a, const rect& b) {
 	r.B = (GLclampf)(rand() % 256) / 255.0f;
 	r.isClicked = false;
 	return r;
+}
+
+// 분리하는 함수
+void splitRect(const rect& a, rect& outo, rect& outt) {
+	GLfloat width = a.x2 - a.x1;
+	GLfloat height = a.y1 - a.y2;
+
+	float ratio = 0.3f + ((rand() % 41) / 100.0f); // 0.3 ~ 0.7 사이의 비율
+	float ratioh = 0.3f + ((rand() % 41) / 100.0f); // 0.3 ~ 0.7 사이의 비율
+
+	GLfloat splitX = a.x1 + width * ratio;
+	GLfloat splitY = a.y2 + height * ratioh;
+
+	outo.x1 = a.x1;
+	outo.x2 = splitX;
+	outo.y1 = a.y1;
+	outo.y2 = splitY;
+	outo.R = (GLclampf)(rand() % 256) / 255.0f;
+	outo.G = (GLclampf)(rand() % 256) / 255.0f;
+	outo.B = (GLclampf)(rand() % 256) / 255.0f;
+	outo.isClicked = false;
+
+	outt.x1 = splitX + 0.1f;
+	outt.x2 = a.x2 + 0.1f;
+	outt.y1 = splitY;
+	outt.y2 = a.y2;
+	outt.R = (GLclampf)(rand() % 256) / 255.0f;
+	outt.G = (GLclampf)(rand() % 256) / 255.0f;
+	outt.B = (GLclampf)(rand() % 256) / 255.0f;
+	outt.isClicked = false;
+
 }
 
 
@@ -110,10 +142,12 @@ GLvoid Reshape(int w, int h) {
 GLvoid Keyboard(unsigned char key, int x, int y) {
 	switch (key) {
 	case 'a':
-		if (rectCount < 10) {
+		if (creatrectCount < 10 && rectCount<MAX_RECT) {
 			ractangle[rectCount++] = creatrect();
+			creatrectCount++;
 		}
 		std::cout << "rectCount: " << rectCount << std::endl;
+		std::cout << "creatrectCount: " << creatrectCount << std::endl;
 		glutPostRedisplay();
 		break;
 	case'q':
@@ -150,10 +184,29 @@ GLvoid Mouseclick(int button, int state, int x, int y) {
 						ractangle[k] = ractangle[k + 1];
 					}
 					rectCount--;
+					if (creatrectCount > 0) {
+						creatrectCount--;
+					}
 					std::cout << "rectCount: " << rectCount << std::endl;
+					std::cout << "creatrectCount: " << creatrectCount << std::endl;
 					rectin = false;
 					break;
 				}
+			}
+		}
+	}
+	else if(button == GLUT_RIGHT_BUTTON && state == GLUT_DOWN) {
+		for (int i = 0; i < rectCount; i++) {
+			if (ractangle[i].x1 <= tranformx(x) && tranformx(x) <= ractangle[i].x2 && ractangle[i].y2 <= tranformy(y) && tranformy(y) <= ractangle[i].y1) {
+				rect outo, outt;
+				splitRect(ractangle[i], outo, outt);
+				ractangle[i] = outo;
+				if (rectCount < MAX_RECT) {
+					ractangle[rectCount++] = outt;
+				}
+				std::cout << "rectCount: " << rectCount << std::endl;
+				std::cout << "creatrectCount: " << creatrectCount << std::endl;
+				break;
 			}
 		}
 	}
