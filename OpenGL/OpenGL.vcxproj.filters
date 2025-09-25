@@ -16,22 +16,25 @@
     <Filter Include="소스 파일\셰이더">
       <UniqueIdentifier>{c62a60d1-3e62-4d47-8d19-d2c238452a96}</UniqueIdentifier>
     </Filter>
+    <Filter Include="소스 파일\acting 1">
+      <UniqueIdentifier>{f3c74a86-e38c-461b-876b-1bff44b1c2af}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="act 1.cpp">
-      <Filter>소스 파일</Filter>
-    </ClCompile>
-    <ClCompile Include="act 2.cpp">
-      <Filter>소스 파일</Filter>
-    </ClCompile>
-    <ClCompile Include="act 3.cpp">
-      <Filter>소스 파일</Filter>
-    </ClCompile>
-    <ClCompile Include="act ex.cpp">
-      <Filter>소스 파일</Filter>
-    </ClCompile>
     <ClCompile Include="shader.cpp">
       <Filter>소스 파일\셰이더</Filter>
+    </ClCompile>
+    <ClCompile Include="act 1.cpp">
+      <Filter>소스 파일\acting 1</Filter>
+    </ClCompile>
+    <ClCompile Include="act 2.cpp">
+      <Filter>소스 파일\acting 1</Filter>
+    </ClCompile>
+    <ClCompile Include="act 3.cpp">
+      <Filter>소스 파일\acting 1</Filter>
+    </ClCompile>
+    <ClCompile Include="act ex.cpp">
+      <Filter>소스 파일\acting 1</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

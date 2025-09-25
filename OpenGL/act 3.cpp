@@ -28,6 +28,23 @@ rect ractangle[10];
 int rectCount = 0;
 
 bool rectin = false; //사각형 합치기
+bool isoverlap(const rect& a, const rect& b) {
+	return !(a.x2 < b.x1 || a.x1 > b.x2 || a.y2 > b.y1 || a.y1 < b.y2);
+} // 두 사각형이 겹치는지 확인하는 함수
+
+// 합치기 함수
+rect mergeRect(const rect& a, const rect& b) {
+	rect r;
+	r.x1 = std::min(a.x1, b.x1);
+	r.y1 = std::max(a.y1, b.y1);
+	r.x2 = std::max(a.x2, b.x2);
+	r.y2 = std::min(a.y2, b.y2);
+	r.R = (GLclampf)(rand() % 256) / 255.0f;
+	r.G = (GLclampf)(rand() % 256) / 255.0f;
+	r.B = (GLclampf)(rand() % 256) / 255.0f;
+	r.isClicked = false;
+	return r;
+}
 
 
 rect creatrect() {
@@ -52,7 +69,7 @@ void main(int argc, char** argv) {
 	glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA);
 	glutInitWindowPosition(0, 0);
 	glutInitWindowSize(800, 600);
-	glutCreateWindow("Example1");
+	glutCreateWindow("Example3");
 
 	// -- GLEW 초기화하기
 	glewExperimental = GL_TRUE;
@@ -117,10 +134,26 @@ GLvoid Mouseclick(int button, int state, int x, int y) {
 		}
 	}
 	else if (button == GLUT_LEFT_BUTTON && state == GLUT_UP) {
+		int clickedldx = -1;
 		for (int i = 0; i < rectCount; i++) {
 			if (ractangle[i].isClicked) {
+				clickedldx = i;
 				ractangle[i].isClicked = false;
 				break;
+			}
+		}
+		if (clickedldx != -1) {
+			for (int j = 0; j < rectCount; j++) {
+				if (j != clickedldx && isoverlap(ractangle[clickedldx], ractangle[j])) {
+					rectin = true;
+					ractangle[clickedldx] = mergeRect(ractangle[clickedldx], ractangle[j]);
+					for(int k = j; k < rectCount - 1; k++) {
+						ractangle[k] = ractangle[k + 1];
+					}
+					rectCount--;
+					rectin = false;
+					break;
+				}
 			}
 		}
 	}
