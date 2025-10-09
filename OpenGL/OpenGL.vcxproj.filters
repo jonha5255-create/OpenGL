@@ -48,6 +48,9 @@
     <ClCompile Include="act 7.cpp">
       <Filter>소스 파일\acting 1</Filter>
     </ClCompile>
+    <ClCompile Include="act 6-1.cpp">
+      <Filter>소스 파일\acting 1</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="fragment.glsl">
