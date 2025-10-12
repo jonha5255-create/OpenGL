@@ -19,6 +19,9 @@
     <Filter Include="소스 파일\acting 1">
       <UniqueIdentifier>{f3c74a86-e38c-461b-876b-1bff44b1c2af}</UniqueIdentifier>
     </Filter>
+    <Filter Include="소스 파일\acting 2">
+      <UniqueIdentifier>{68b3fddb-efd1-4526-b870-d71aca6ea3e9}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="shader.cpp">
@@ -50,6 +53,9 @@
     </ClCompile>
     <ClCompile Include="act 6-1.cpp">
       <Filter>소스 파일\acting 1</Filter>
+    </ClCompile>
+    <ClCompile Include="act 8.cpp">
+      <Filter>소스 파일\acting 2</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
