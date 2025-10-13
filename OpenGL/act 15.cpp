@@ -8,6 +8,10 @@
 #include <gl/freeglut_ext.h>
 
 
+//glm:: 사용
+//잘 만들것 이후 자주 사용될 것임
+
+
 char* filetobuf(const char* file)
 {
 	FILE* fptr;

@@ -96,7 +96,7 @@ void main(int argc, char** argv)
 	glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA);
 	glutInitWindowPosition(100, 100);
 	glutInitWindowSize(width, height);
-	glutCreateWindow("Example 8");
+	glutCreateWindow("Example 9");
 	//--- GLEW 초기화하기
 	glewExperimental = GL_TRUE;
 	glewInit();
