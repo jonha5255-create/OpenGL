@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.13.35825.156 d17.13
+VisualStudioVersion = 17.13.35825.156
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "OpenGL", "OpenGL\OpenGL.vcxproj", "{B754FD6B-47BC-4A42-8A50-0634C82F7864}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "acting 3", "acting 3\acting 3.vcxproj", "{7970FD05-A411-4BCD-98B1-B86B90299F80}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,14 @@ Global
 		{B754FD6B-47BC-4A42-8A50-0634C82F7864}.Release|x64.Build.0 = Release|x64
 		{B754FD6B-47BC-4A42-8A50-0634C82F7864}.Release|x86.ActiveCfg = Release|Win32
 		{B754FD6B-47BC-4A42-8A50-0634C82F7864}.Release|x86.Build.0 = Release|Win32
+		{7970FD05-A411-4BCD-98B1-B86B90299F80}.Debug|x64.ActiveCfg = Debug|x64
+		{7970FD05-A411-4BCD-98B1-B86B90299F80}.Debug|x64.Build.0 = Debug|x64
+		{7970FD05-A411-4BCD-98B1-B86B90299F80}.Debug|x86.ActiveCfg = Debug|Win32
+		{7970FD05-A411-4BCD-98B1-B86B90299F80}.Debug|x86.Build.0 = Debug|Win32
+		{7970FD05-A411-4BCD-98B1-B86B90299F80}.Release|x64.ActiveCfg = Release|x64
+		{7970FD05-A411-4BCD-98B1-B86B90299F80}.Release|x64.Build.0 = Release|x64
+		{7970FD05-A411-4BCD-98B1-B86B90299F80}.Release|x86.ActiveCfg = Release|Win32
+		{7970FD05-A411-4BCD-98B1-B86B90299F80}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -2,14 +2,18 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <iostream>
+#include <string>
+#include <time.h> //랜덤함수
+#include <algorithm>
+#include <vector>
 
 #include <gl/glew.h>
 #include <gl/freeglut.h>
 #include <gl/freeglut_ext.h>
 
-
-//glm:: 사용
-//잘 만들것 이후 자주 사용될 것임
+#include <gl/glm/glm.hpp>
+#include <gl/glm/ext.hpp>
+#include <gl/glm/gtc/matrix_transform.hpp>
 
 
 char* filetobuf(const char* file)
@@ -50,10 +54,11 @@ GLuint make_shaderProgram();
 GLvoid drawScene();
 GLvoid Reshape(int w, int h);
 //--- 필요한변수선언
+GLvoid keyboard(unsigned char key, int x, int y);
+
 GLint width, height;
 GLuint shaderProgramID; //--- 세이더 프로그램 이름
-GLuint vertexShader;
-//--- 버텍스세이더객체
+GLuint vertexShader;    //--- 버텍스세이더객체
 GLuint fragmentShader;
 
 
@@ -70,7 +75,7 @@ void main(int argc, char** argv)
 	glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA);
 	glutInitWindowPosition(100, 100);
 	glutInitWindowSize(width, height);
-	glutCreateWindow("Example1");
+	glutCreateWindow("Example 15");
 	//--- GLEW 초기화하기
 	glewExperimental = GL_TRUE;
 	glewInit();
@@ -83,6 +88,11 @@ void main(int argc, char** argv)
 	//--- 세이더프로그램만들기
 	glutDisplayFunc(drawScene);
 	glutReshapeFunc(Reshape);
+	glutKeyboardFunc(keyboard);
+
+	//랜덤 시드 초기화
+	srand((unsigned int)time(NULL));
+
 	glutMainLoop();
 }
 
@@ -91,7 +101,7 @@ void make_vertexShaders()
 	GLchar* vertexSource;
 	//--- 버텍스세이더읽어저장하고컴파일하기
 	//--- filetobuf: 사용자정의 함수로 텍스트를읽어서문자열에저장하는함수
-	vertexSource = filetobuf("vertex.glsl");
+	vertexSource = filetobuf("acting2_vertex.glsl");
 
 	vertexShader = glCreateShader(GL_VERTEX_SHADER);
 	glShaderSource(vertexShader, 1, &vertexSource, NULL);
@@ -112,7 +122,7 @@ void make_fragmentShaders()
 {
 	GLchar* fragmentSource;
 	//--- 프래그먼트세이더읽어저장하고컴파일하기
-	fragmentSource = filetobuf("fragment.glsl");    // 프래그세이더 읽어오기
+	fragmentSource = filetobuf("acting2_fragment.glsl");    // 프래그세이더 읽어오기
 
 	fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
 	glShaderSource(fragmentShader, 1, &fragmentSource, NULL);
@@ -166,14 +176,27 @@ GLuint make_shaderProgram()
 GLvoid drawScene()
 {
 	//--- 콜백 함수: 그리기콜백함수
-	GLfloat rColor, gColor, bColor;
-	rColor = gColor = 0.0;
-	bColor = 1.0;
-	glClearColor(rColor, gColor, bColor, 1.0f);
+	glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
 	glClear(GL_COLOR_BUFFER_BIT);
 	glUseProgram(shaderProgramID);
-	glPointSize(5.0);
-	glDrawArrays(GL_TRIANGLES, 0, 3);
+	// 도형 그리기
+
+	// x축 (수평선)
+	glColor3f(1.0f, 0.0f, 0.0f); // 빨간색 고정
+	glBegin(GL_LINES);
+	glVertex2f(-1.0f, 0.0f);
+	glVertex2f(1.0f, 0.0f);
+	glEnd();
+
+	// y축 (수직선)
+	glColor3f(0.0f, 1.0f, 0.0f); // 초록색 고정
+	glBegin(GL_LINES);
+	glVertex2f(0.0f, -1.0f);
+	glVertex2f(0.0f, 1.0f);
+	glEnd();
+	
+
+	glBindVertexArray(0);
 	glutSwapBuffers();
 }
 //--- 다시그리기콜백함수
@@ -181,9 +204,11 @@ GLvoid Reshape(int w, int h)
 {
 	glViewport(0, 0, w, h);
 	//--- 배경색을파랑색으로설정
-   //--- 렌더링하기: 0번인덱스에서1개의버텍스를사용하여점그리기
-   // 화면에출력하기
-   //--- 콜백 함수: 다시 그리기 콜백 함수
+	width = w;
+	height = h;
+	//--- 렌더링하기: 0번인덱스에서1개의버텍스를사용하여점그리기
+	// 화면에출력하기
+	//--- 콜백 함수: 다시 그리기 콜백 함수
 }
 
 

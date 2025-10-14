@@ -85,8 +85,6 @@ void main(int argc, char** argv)
 	//--- 세이더프로그램만들기
 	glutDisplayFunc(drawScene);
 	glutReshapeFunc(Reshape);
-	glutKeyboardFunc(keyboard);
-	glutMouseFunc(Mouse);
 
 	//랜덤 시드 초기화
 	srand((unsigned int)time(NULL));
